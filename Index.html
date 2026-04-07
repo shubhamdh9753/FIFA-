@@ -1,1 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGO × VIANET | FIFA 2026 Pitch</title>
+    
+    <!-- Libraries -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
 
+    <style>
+        :root {
+            --dgo-purple: #7000FF;
+            --dgo-magenta: #FF00FF;
+            --dgo-red: #FF4B2B;
+            --dgo-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient: linear-gradient(135deg, var(--dgo-purple) 0%, var(--dgo-magenta) 50%, var(--dgo-red) 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--dgo-dark); 
+            color: #ffffff; 
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* LOGO POSITIONING: Top Left */
+        .header-logo {
+            position: fixed;
+            top: 35px;
+            left: 45px;
+            width: 130px;
+            z-index: 1000;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.8));
+        }
+
+        /* ARC POSITIONING: Replicating PDF right-side momentum */
+        .bg-arc {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            width: auto;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.8; /* Adjust opacity as needed to ensure content readability */
+        }
+
+        section { 
+            position: relative; 
+            padding: 120px 8% 80px 8%; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center;
+            z-index: 1;
+            /* Ensure content stays left of the arc */
+            padding-right: 35%; 
+        }
+
+        h1, h2, h3 { text-transform: uppercase; font-weight: 900; letter-spacing: -1px; }
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Responsive adjustments for the Arc and Content */
+        @media (max-width: 1200px) {
+            section { padding-right: 20%; }
+            .bg-arc { opacity: 0.4; }
+        }
+
+        @media (max-width: 768px) {
+            .header-logo { width: 90px; top: 20px; left: 20px; }
+            section { padding: 100px 6%; padding-right: 6%; }
+            .bg-arc { opacity: 0.2; width: 100%; object-fit: cover; }
+        }
+
+        /* Content Styles */
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; }
+        .hero p { font-size: 1.3rem; color: #aaa; margin-top: 25px; max-width: 600px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px; }
+        .glass-card { 
+            background: var(--glass); 
+            border: 1px solid var(--glass-border); 
+            padding: 30px; 
+            border-radius: 20px; 
+            backdrop-filter: blur(10px);
+        }
+
+        .data-table-container { 
+            width: 100%; 
+            overflow-x: auto; 
+            background: var(--glass); 
+            border-radius: 15px; 
+            margin-top: 30px; 
+            border: 1px solid var(--glass-border);
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 700px; }
+        th { text-align: left; padding: 15px; font-size: 0.7rem; color: var(--dgo-magenta); letter-spacing: 1px; }
+        td { padding: 15px; border-bottom: 1px solid var(--glass-border); font-size: 0.9rem; color: #ccc; }
+
+        .accent-box { border-left: 4px solid var(--dgo-magenta); padding: 20px; background: rgba(255,0,255,0.03); margin: 20px 0; }
+        .chart-box { background: var(--glass); padding: 20px; border-radius: 20px; margin-top: 20px; }
+
+        .bp-step { border-left: 2px solid var(--dgo-purple); padding-left: 30px; margin-bottom: 30px; position: relative; margin-left: 10px;}
+        .bp-step::before { content: ''; position: absolute; left: -9px; top: 5px; width: 16px; height: 16px; background: var(--gradient); border-radius: 50%; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Persistent Elements -->
+    <img src="logo.png" class="header-logo" alt="DGO Logo">
+    <img src="arc.png" class="bg-arc" alt="Momentum Arc">
+
+    <!-- 1. HERO -->
+    <section>
+        <div data-aos="fade-up">
+            <h4 class="gradient-text" style="letter-spacing: 3px;">BEYOND SPONSORSHIP</h4>
+            <h1>A DATA-REVENUE ENGINE<br>FOR THE 2026<br><span class="gradient-text">FIFA WORLD CUP</span></h1>
+            <p>Strategically converting 3,50,000+ Vianet Subscribers into High-Value Digital Streamers.</p>
+        </div>
+    </section>
+
+    <!-- 2. STORY -->
+    <section>
+        <h2 data-aos="fade-up">The DGO Story</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <h4 class="gradient-text">Premier OTT</h4>
+                <p>Nepal’s premier platform built for live, high-concurrency sports.</p>
+            </div>
+            <div class="glass-card">
+                <h4 class="gradient-text">NPL Delivered</h4>
+                <p>Successfully delivered the Nepal Premier League to digital audiences.</p>
+            </div>
+            <div class="glass-card">
+                <h4 class="gradient-text">Optimized</h4>
+                <p>Engineered for low-latency broadband and mobile consumption.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FORMAT -->
+    <section>
+        <h2 data-aos="fade-up">Bigger Than a Tournament</h2>
+        <div class="grid">
+            <div class="glass-card"><h3>48 Teams</h3><p>Expanded format</p></div>
+            <div class="glass-card"><h3>104 Matches</h3><p>62% Increase</p></div>
+            <div class="glass-card"><h3>38 Days</h3><p>National Attention</p></div>
+        </div>
+        <div class="accent-box">
+            <p><strong>SUPER PREMIUM (60%):</strong> 62 Matches in Peak Nepal Hours.</p>
+            <p><strong>PREMIUM:</strong> 42 Matches (01:45 - 05:45).</p>
+        </div>
+    </section>
+
+    <!-- 4. DATA -->
+    <section>
+        <h2 data-aos="fade-up">Proof of Potential</h2>
+        <div class="accent-box">
+            <p>● 600,000+ Paid Households (2022 WC)<br>● 7,00,000+ App Downloads (NPL)</p>
+        </div>
+        <div class="data-table-container">
+            <table>
+                <thead>
+                    <tr><th>Metric</th><th>2022</th><th>2026 (Proj)</th><th>Impact</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Internet Users</td><td>15.8M</td><td>22.4M</td><td>90% Growth</td></tr>
+                    <tr><td>Smartphone Users</td><td>17M</td><td>22.8M</td><td>Total Youth Coverage</td></tr>
+                    <tr><td>Monthly Data</td><td>2.5 GB</td><td>8.2 GB</td><td>3.3x Increase</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 5. REVENUE -->
+    <section>
+        <h2 data-aos="fade-up">The Business Case</h2>
+        <div class="grid">
+            <div class="glass-card" style="border-left: 5px solid var(--dgo-magenta);">
+                <h4>Achievable Target</h4><h2>50,000 Subs</h2>
+            </div>
+            <div class="glass-card">
+                <h4>Conservative Target</h4><h2>30,000 Subs</h2>
+            </div>
+        </div>
+        <div class="grid" style="margin-top:20px;">
+            <div class="glass-card"><h5>Scale</h5><p>350K+ Vianet users</p></div>
+            <div class="glass-card"><h5>Demand</h5><p>Exclusive OTT Rights</p></div>
+            <div class="glass-card"><h5>Revenue</h5><p>Estd Rs 3Cr</p></div>
+        </div>
+    </section>
+
+    <!-- 6. MODALITIES -->
+    <section>
+        <h2 data-aos="fade-up">Partnership Modalities</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <h3>Modality A</h3>
+                <p>80:20 Revenue Share. Vianet keeps Rs 200 margin per subscription.</p>
+            </div>
+            <div class="glass-card" style="border: 2px solid var(--dgo-magenta);">
+                <h3>Modality B</h3>
+                <p>MG + Revenue Share (75:25). Based on 35,000 subscriber guarantee.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. BLUEPRINT -->
+    <section>
+        <h2 data-aos="fade-up">Execution Blueprint</h2>
+        <div class="bp-step"><strong>Launch:</strong> User clicks banner on ATV/App.</div>
+        <div class="bp-step"><strong>Trigger:</strong> Vianet API fires subscription event.</div>
+        <div class="bp-step"><strong>Activate:</strong> DGO activates pass via secure token.</div>
+    </section>
+
+    <!-- 8. NEXT STEPS -->
+    <section style="text-align: center; padding-right: 8%;">
+        <h2 data-aos="zoom-in">Road to June 2026</h2>
+        <p style="margin: 30px 0;">Technical Audit | Bundling Strategy | Market Launch</p>
+        <h1 class="gradient-text">One Nation. One World Watching.</h1>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
